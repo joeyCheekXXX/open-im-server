@@ -865,7 +865,7 @@ func (s *groupServer) GroupApplicationResponse(ctx context.Context, req *pbgroup
 		member = &model.GroupMember{
 			GroupID:        req.GroupID,
 			UserID:         req.FromUserID,
-			Nickname:       "",
+			Nickname:       req.Nickname,
 			FaceURL:        "",
 			RoleLevel:      constant.GroupOrdinaryUsers,
 			JoinTime:       time.Now(),
