@@ -831,8 +831,14 @@ func (s *groupServer) GroupApplicationResponse(ctx context.Context, req *pbgroup
 	if !datautil.Contain(req.HandleResult, constant.GroupResponseAgree, constant.GroupResponseRefuse) {
 		return nil, errs.ErrArgs.WrapMsg("HandleResult unknown")
 	}
-	if !authverify.IsAppManagerUid(ctx, s.config.Share.IMAdminUserID) {
-		groupMember, err := s.db.TakeGroupMember(ctx, req.GroupID, mcontext.GetOpUserID(ctx))
+	opUserID := mcontext.GetOpUserID(ctx)
+	handleUserID := opUserID
+	isAppManager := authverify.IsAppManagerUid(ctx, s.config.Share.IMAdminUserID)
+	if isAppManager {
+		// An app manager can relay the approver; legacy calls leave the approver unknown.
+		handleUserID = req.GetHandleUserID()
+	} else {
+		groupMember, err := s.db.TakeGroupMember(ctx, req.GroupID, opUserID)
 		if err != nil {
 			return nil, err
 		}
@@ -872,7 +878,7 @@ func (s *groupServer) GroupApplicationResponse(ctx context.Context, req *pbgroup
 			JoinSource:     groupRequest.JoinSource,
 			MuteEndTime:    time.Unix(0, 0),
 			InviterUserID:  groupRequest.InviterUserID,
-			OperatorUserID: mcontext.GetOpUserID(ctx),
+			OperatorUserID: opUserID,
 		}
 
 		if err := s.webhookBeforeMembersJoinGroup(ctx, &s.config.WebhooksConfig.BeforeMemberJoinGroup, []*model.GroupMember{member}, group.GroupID, group.Ex); err != nil && err != servererrs.ErrCallbackContinue {
@@ -880,7 +886,11 @@ func (s *groupServer) GroupApplicationResponse(ctx context.Context, req *pbgroup
 		}
 	}
 	log.ZDebug(ctx, "GroupApplicationResponse", "inGroup", inGroup, "HandleResult", req.HandleResult, "member", member)
-	if err := s.db.HandlerGroupRequest(ctx, req.GroupID, req.FromUserID, req.HandledMsg, req.HandleResult, member); err != nil {
+	update := convert.Pb2DbGroupRequest(req, handleUserID)
+	if isAppManager && req.GetHandleTime() > 0 {
+		update.HandledTime = time.UnixMilli(req.GetHandleTime())
+	}
+	if err := s.db.HandlerGroupRequest(ctx, update, member); err != nil {
 		return nil, err
 	}
 	switch req.HandleResult {
