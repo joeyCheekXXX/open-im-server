@@ -7,7 +7,7 @@ services:
         CMD_PATH: cmd/openim-api
         BINARY_NAME: openim-api
         RELEASE: ${RELEASE:-false}
-    image: openim-api:test
+    image: openim-api:latest
 
   openim-crontask:
     build:
@@ -17,7 +17,7 @@ services:
         CMD_PATH: cmd/openim-crontask
         BINARY_NAME: openim-crontask
         RELEASE: ${RELEASE:-false}
-    image: openim-crontask:test
+    image: openim-crontask:latest
 
   openim-msggateway:
     build:
@@ -27,7 +27,7 @@ services:
         CMD_PATH: cmd/openim-msggateway
         BINARY_NAME: openim-msggateway
         RELEASE: ${RELEASE:-false}
-    image: openim-msggateway:test
+    image: openim-msggateway:latest
 
   openim-msgtransfer:
     build:
@@ -37,7 +37,7 @@ services:
         CMD_PATH: cmd/openim-msgtransfer
         BINARY_NAME: openim-msgtransfer
         RELEASE: ${RELEASE:-false}
-    image: openim-msgtransfer:test
+    image: openim-msgtransfer:latest
 
   openim-push:
     build:
@@ -47,7 +47,7 @@ services:
         CMD_PATH: cmd/openim-push
         BINARY_NAME: openim-push
         RELEASE: ${RELEASE:-false}
-    image: openim-push:test
+    image: openim-push:latest
 
   openim-rpc-auth:
     build:
@@ -57,7 +57,7 @@ services:
         CMD_PATH: cmd/openim-rpc/openim-rpc-auth
         BINARY_NAME: openim-rpc-auth
         RELEASE: ${RELEASE:-false}
-    image: openim-rpc-auth:test
+    image: openim-rpc-auth:latest
 
   openim-rpc-conversation:
     build:
@@ -67,7 +67,7 @@ services:
         CMD_PATH: cmd/openim-rpc/openim-rpc-conversation
         BINARY_NAME: openim-rpc-conversation
         RELEASE: ${RELEASE:-false}
-    image: openim-rpc-conversation:test
+    image: openim-rpc-conversation:latest
 
   openim-rpc-friend:
     build:
@@ -77,7 +77,7 @@ services:
         CMD_PATH: cmd/openim-rpc/openim-rpc-friend
         BINARY_NAME: openim-rpc-friend
         RELEASE: ${RELEASE:-false}
-    image: openim-rpc-friend:test
+    image: openim-rpc-friend:latest
 
   openim-rpc-group:
     build:
@@ -87,7 +87,7 @@ services:
         CMD_PATH: cmd/openim-rpc/openim-rpc-group
         BINARY_NAME: openim-rpc-group
         RELEASE: ${RELEASE:-false}
-    image: openim-rpc-group:test
+    image: openim-rpc-group:latest
 
   openim-rpc-msg:
     build:
@@ -97,7 +97,7 @@ services:
         CMD_PATH: cmd/openim-rpc/openim-rpc-msg
         BINARY_NAME: openim-rpc-msg
         RELEASE: ${RELEASE:-false}
-    image: openim-rpc-msg:test
+    image: openim-rpc-msg:latest
 
   openim-rpc-third:
     build:
@@ -107,7 +107,7 @@ services:
         CMD_PATH: cmd/openim-rpc/openim-rpc-third
         BINARY_NAME: openim-rpc-third
         RELEASE: ${RELEASE:-false}
-    image: openim-rpc-third:test
+    image: openim-rpc-third:latest
 
   openim-rpc-user:
     build:
@@ -117,4 +117,4 @@ services:
         CMD_PATH: cmd/openim-rpc/openim-rpc-user
         BINARY_NAME: openim-rpc-user
         RELEASE: ${RELEASE:-false}
-    image: openim-rpc-user:test
+    image: openim-rpc-user:latest
