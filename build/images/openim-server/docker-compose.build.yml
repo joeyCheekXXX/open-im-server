@@ -1,8 +1,8 @@
 services:
   openim-api:
     build:
-      context: ../../..
-      dockerfile: build/images/openim-server/Dockerfile
+      context: ../../../..
+      dockerfile: open-im-server/build/images/openim-server/Dockerfile
       args:
         CMD_PATH: cmd/openim-api
         BINARY_NAME: openim-api
@@ -11,8 +11,8 @@ services:
 
   openim-crontask:
     build:
-      context: ../../..
-      dockerfile: build/images/openim-server/Dockerfile
+      context: ../../../..
+      dockerfile: open-im-server/build/images/openim-server/Dockerfile
       args:
         CMD_PATH: cmd/openim-crontask
         BINARY_NAME: openim-crontask
@@ -21,8 +21,8 @@ services:
 
   openim-msggateway:
     build:
-      context: ../../..
-      dockerfile: build/images/openim-server/Dockerfile
+      context: ../../../..
+      dockerfile: open-im-server/build/images/openim-server/Dockerfile
       args:
         CMD_PATH: cmd/openim-msggateway
         BINARY_NAME: openim-msggateway
@@ -31,8 +31,8 @@ services:
 
   openim-msgtransfer:
     build:
-      context: ../../..
-      dockerfile: build/images/openim-server/Dockerfile
+      context: ../../../..
+      dockerfile: open-im-server/build/images/openim-server/Dockerfile
       args:
         CMD_PATH: cmd/openim-msgtransfer
         BINARY_NAME: openim-msgtransfer
@@ -41,8 +41,8 @@ services:
 
   openim-push:
     build:
-      context: ../../..
-      dockerfile: build/images/openim-server/Dockerfile
+      context: ../../../..
+      dockerfile: open-im-server/build/images/openim-server/Dockerfile
       args:
         CMD_PATH: cmd/openim-push
         BINARY_NAME: openim-push
@@ -51,8 +51,8 @@ services:
 
   openim-rpc-auth:
     build:
-      context: ../../..
-      dockerfile: build/images/openim-server/Dockerfile
+      context: ../../../..
+      dockerfile: open-im-server/build/images/openim-server/Dockerfile
       args:
         CMD_PATH: cmd/openim-rpc/openim-rpc-auth
         BINARY_NAME: openim-rpc-auth
@@ -61,8 +61,8 @@ services:
 
   openim-rpc-conversation:
     build:
-      context: ../../..
-      dockerfile: build/images/openim-server/Dockerfile
+      context: ../../../..
+      dockerfile: open-im-server/build/images/openim-server/Dockerfile
       args:
         CMD_PATH: cmd/openim-rpc/openim-rpc-conversation
         BINARY_NAME: openim-rpc-conversation
@@ -71,8 +71,8 @@ services:
 
   openim-rpc-friend:
     build:
-      context: ../../..
-      dockerfile: build/images/openim-server/Dockerfile
+      context: ../../../..
+      dockerfile: open-im-server/build/images/openim-server/Dockerfile
       args:
         CMD_PATH: cmd/openim-rpc/openim-rpc-friend
         BINARY_NAME: openim-rpc-friend
@@ -81,8 +81,8 @@ services:
 
   openim-rpc-group:
     build:
-      context: ../../..
-      dockerfile: build/images/openim-server/Dockerfile
+      context: ../../../..
+      dockerfile: open-im-server/build/images/openim-server/Dockerfile
       args:
         CMD_PATH: cmd/openim-rpc/openim-rpc-group
         BINARY_NAME: openim-rpc-group
@@ -91,8 +91,8 @@ services:
 
   openim-rpc-msg:
     build:
-      context: ../../..
-      dockerfile: build/images/openim-server/Dockerfile
+      context: ../../../..
+      dockerfile: open-im-server/build/images/openim-server/Dockerfile
       args:
         CMD_PATH: cmd/openim-rpc/openim-rpc-msg
         BINARY_NAME: openim-rpc-msg
@@ -101,8 +101,8 @@ services:
 
   openim-rpc-third:
     build:
-      context: ../../..
-      dockerfile: build/images/openim-server/Dockerfile
+      context: ../../../..
+      dockerfile: open-im-server/build/images/openim-server/Dockerfile
       args:
         CMD_PATH: cmd/openim-rpc/openim-rpc-third
         BINARY_NAME: openim-rpc-third
@@ -111,8 +111,8 @@ services:
 
   openim-rpc-user:
     build:
-      context: ../../..
-      dockerfile: build/images/openim-server/Dockerfile
+      context: ../../../..
+      dockerfile: open-im-server/build/images/openim-server/Dockerfile
       args:
         CMD_PATH: cmd/openim-rpc/openim-rpc-user
         BINARY_NAME: openim-rpc-user

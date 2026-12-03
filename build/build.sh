@@ -110,7 +110,7 @@ build_push() {
     echo -e "${CYAN}Building $binary_name for $PLATFORMS...${NO_COLOR}"
     run_or_print docker buildx build \
       --platform "$PLATFORMS" \
-      --file "$dockerfile" \
+      --file "$context/$dockerfile" \
       --build-arg "CMD_PATH=$cmd_path" \
       --build-arg "BINARY_NAME=$binary_name" \
       --build-arg "RELEASE=$RELEASE" \

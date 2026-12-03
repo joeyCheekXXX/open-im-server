@@ -1,0 +1,6 @@
+**/.git
+**/.env
+open-im-server/_output/
+open-im-server/logs/
+open-im-server/assets/
+open-im-server/components/
